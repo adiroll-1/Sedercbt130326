@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6c63ff" />
+  <title>Reset Family</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar card gradient">
+      <div>
+        <p class="eyebrow">CBT Family Reset</p>
+        <h1>Reset Family</h1>
+        <p class="subtitle">מערכת משפחתית לבניית הרגלי סדר בדירה קטנה ועמוסה. האפליקציה לא מחכה שתבני לה משימות — היא מייצרת עבורך יום עבודה הגיוני מתוך כמה הגדרות.</p>
+      </div>
+      <button id="installBtn" class="secondary hidden">התקיני כאפליקציה</button>
+    </header>
+
+    <section class="card hero-grid">
+      <div>
+        <div class="mode-strip">
+          <button id="normalModeBtn" class="mode-btn active">שגרה רגילה</button>
+          <button id="fastModeBtn" class="mode-btn">Fast Mode: אורחים תוך שעה</button>
+        </div>
+        <h2>מצב הבית היום</h2>
+        <div class="stats-grid" id="homeStats"></div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>אנרגיית הבית</span>
+            <strong id="homeEnergyLabel">0%</strong>
+          </div>
+          <div class="progress"><div id="homeEnergyBar"></div></div>
+        </div>
+        <div class="streaks">
+          <span class="pill">רצף משפחתי: <strong id="familyStreak">0</strong> ימים</span>
+          <span class="pill">איזורי Reset השבוע: <strong id="zonesCovered">0</strong></span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="generateDayBtn" class="primary large">צרי לי יום חדש אוטומטית</button>
+        <button id="familyResetBtn" class="secondary">Reset משפחתי של 3 דקות</button>
+        <button id="openFastPlanBtn" class="secondary hot">תוכנית מהירה ל־60 דקות</button>
+        <div class="coach-box">
+          <p class="coach-title">מסר CBT יומי</p>
+          <p id="dailyCoach"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs-row">
+      <button class="tab active" data-tab="dashboard">בית</button>
+      <button class="tab" data-tab="children">בנות</button>
+      <button class="tab" data-tab="today">היום</button>
+      <button class="tab" data-tab="insights">תובנות</button>
+      <button class="tab" data-tab="settings">הגדרות</button>
+    </section>
+
+    <main>
+      <section id="dashboard" class="tab-panel active">
+        <div class="card">
+          <div class="section-head">
+            <h3>איזורי הבית</h3>
+            <p>הדגש הוא על מה שעושה סדר מיידי, לא על ניקוי לעומק.</p>
+          </div>
+          <div id="zonesGrid" class="zones-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>משימות משפחתיות</h3>
+            <p>המשימות נוצרות אוטומטית מהעדיפויות שלך והמצב בבית.</p>
+          </div>
+          <div id="familyTasks" class="task-list"></div>
+        </div>
+
+        <div class="card" id="fastModeCard">
+          <div class="section-head">
+            <h3>Fast Mode</h3>
+            <p>כשיש אורחים, הבית צריך להיראות מסודר מהר. כאן המערכת בוחרת את הפעולות עם הכי הרבה השפעה ויזואלית.</p>
+          </div>
+          <div id="fastModePreview" class="fast-preview"></div>
+        </div>
+      </section>
+
+      <section id="children" class="tab-panel">
+        <div class="section-head in-panel">
+          <h3>הפרופילים של הבנות</h3>
+          <p>כל אחת רואה מעט, אבל יחד נבנה שינוי גדול. המשימות נוצרות לפי גיל, הרגלי בסיס, ומשימות שעושות סדר מיידי.</p>
+        </div>
+        <div id="childrenGrid" class="children-grid"></div>
+      </section>
+
+      <section id="today" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <h3>משימות להיום</h3>
+            <p>האפליקציה בוחרת בשבילכן. אין צורך לחשוב, לתכנן או לסדר לה טבלאות.</p>
+          </div>
+          <div id="todayBoard"></div>
+        </div>
+      </section>
+
+      <section id="insights" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <h3>תובנות הרגלים</h3>
+            <p>שפה של שינוי ולא של אשמה.</p>
+          </div>
+          <div id="habitInsights" class="insight-list"></div>
+        </div>
+      </section>
+
+      <section id="settings" class="tab-panel">
+        <div class="card settings-grid">
+          <div>
+            <h3>הגדרות מהירות</h3>
+            <p class="muted">רק כמה בחירות. האפליקציה תבנה את היום לבד.</p>
+            <div id="prioritySettings" class="toggle-grid"></div>
+            <label class="form-line">
+              <span>מספר משימות לכל ילדה ביום</span>
+              <select id="tasksPerChildSelect">
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+              </select>
+            </label>
+            <label class="form-line">
+              <span>דקות למוד Fast Mode</span>
+              <select id="fastMinutesSelect">
+                <option value="45">45</option>
+                <option value="60" selected>60</option>
+                <option value="75">75</option>
+              </select>
+            </label>
+            <div class="settings-actions">
+              <button id="saveSettingsBtn" class="primary">שמרי וצרי יום חדש</button>
+              <button id="resetDataBtn" class="danger">איפוס אפליקציה</button>
+            </div>
+          </div>
+          <div>
+            <h3>תזכורות</h3>
+            <p class="muted">בדפדפנים תומכים אפשר לבקש הרשאת התראות. ב‑GitHub Pages זה עובד כ‑PWA, אבל תזכורות אוטומטיות מלאות תלויות תמיכה של המכשיר/דפדפן.</p>
+            <button id="notifyBtn" class="primary">בקשי הרשאת התראות</button>
+            <button id="testNotifyBtn" class="secondary">שלחי תזכורת ניסיון</button>
+            <div class="mini-note">
+              <strong>איך המנוע חושב:</strong>
+              הוא נותן עדיפות למשחקים, משטחים, כביסה, זריקה, כיור/אמבטיה וכניסה — כי אלה האזורים שמייצרים תחושת סדר מיידית בבית קטן.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card card">
+      <button id="closeModal" class="icon-btn">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
